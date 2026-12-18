@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7ekcsq8f2va2"]
 
 [ext_resource type="PackedScene" uid="uid://bdlo1uxgfbfde" path="res://Classes/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cobdijk5g506v" path="res://bullet.tscn" id="2_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1996, 312)
@@ -23,3 +24,7 @@ shape = SubResource("RectangleShape2D_0xm2m")
 [node name="Player" parent="." unique_id=1319534909 instance=ExtResource("1_ig7tw")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2062426022]
+zoom = Vector2(2, 2)
+
+[node name="Bullet" parent="." unique_id=1958568291 instance=ExtResource("2_0xm2m")]
+position = Vector2(179, 256)

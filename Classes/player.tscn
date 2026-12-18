@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://bdlo1uxgfbfde"]
 
 [ext_resource type="Script" uid="uid://b7h5i1xmv4qo6" path="res://Classes/Player.gd" id="1_f3o5y"]
+[ext_resource type="Texture2D" uid="uid://bnr7vxqtexa1m" path="res://Classes/Ndash.png" id="2_7tksu"]
 [ext_resource type="Texture2D" uid="uid://dtbi7bvsre028" path="res://Classes/N.png" id="2_pl7gc"]
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
+[ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lnk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g5db"]
+atlas = ExtResource("2_7tksu")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp2vb"]
+atlas = ExtResource("2_7tksu")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_pl7gc")
@@ -84,6 +94,17 @@ region = Rect2(64, 256, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g5db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp2vb")
+}],
+"loop": 0,
+"name": &"DASH",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i3pqv")
@@ -233,7 +254,7 @@ animations = [{
 script/source = "extends AnimatedSprite2D
 
 @onready var ShotEffect: Line2D = $Shot
-
+@onready var DirectionRay: RayCast2D = $\"../BulletDetector/LaunchDir\"
 
 var firing: bool = false
 var holding: bool = false
@@ -260,25 +281,41 @@ func _process(_delta: float) -> void:
 			#print(\"rest\")
 
 		
+	print($\"../BulletDetector\".CoolDown)
+		
 	
-	if Input.is_action_just_released(\"Shoot\"):
-		if frame == 1:
-			firing = true
-			#await get_tree().create_timer(0.2).timeout
-			print(frame)
-			holding = false
-			ShotEffect.width = 4
-			play(\"Fire\")
-			Engine.time_scale = 1
-			$\"..\".velocity -= Vector2.from_angle(rotation) * 500
-			await animation_finished
-			firing = false
+	if Input.is_action_just_released(\"Shoot\") and $\"../BulletDetector\".CoolDown <= 0:
+		if len($\"../BulletDetector\".get_overlapping_areas()) > 0:
+			BulletDash()
 		else:
-			firing = false
-			holding = false
-			Engine.time_scale = 1
+			GrappleDash()
 	
+	
+func GrappleDash():
+	pass
+	# Glappledha dcoe
+	
+func BulletDash():
+	if frame == 1:
+		$\"../BulletDetector\".CoolDown = 60
+		firing = true
+		print(frame)
+		holding = false
+		ShotEffect.width = 4
+		play(\"Fire\")
+		Engine.time_scale = 1
+		$\"..\".velocity += DirectionRay.target_position * 20
+		$\"..\"._enter_state($\"..\".STATES.DASH)
+		await animation_finished
+		firing = false
+	else:
+		firing = false
+		holding = false
+		Engine.time_scale = 1
 "
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtl8c"]
+radius = 69.00725
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
@@ -293,8 +330,9 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"SPRINT"
-frame_progress = 0.7808981
+animation = &"DASH"
+frame = 1
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
@@ -318,3 +356,14 @@ default_color = Color(0.24705882, 0.24705882, 0.45490196, 1)
 z_index = -4
 energy = 0.2
 texture = ExtResource("3_f3o5y")
+
+[node name="BulletDetector" type="Area2D" parent="." unique_id=79403275]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_y42wv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletDetector" unique_id=184869793]
+shape = SubResource("CircleShape2D_rtl8c")
+debug_color = Color(1, 1, 1, 0.03529412)
+
+[node name="LaunchDir" type="RayCast2D" parent="BulletDetector" unique_id=2128060006]

@@ -7,14 +7,15 @@ class_name Player extends CharacterBody2D
 @export var JUMP_VELOCITY = -400.0
 @export var Gravity: Vector2 = Vector2(0, 980)
 
-enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID }
+enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID, DASH }
 var Current_State = STATES.IDLE
 
 func _physics_process(delta: float) -> void:
 	
 	
 	if not is_on_floor():
-		_enter_state(STATES.JUMP)
+		if Current_State != STATES.DASH:
+			_enter_state(STATES.JUMP)
 		velocity += Gravity * delta
 
 
@@ -65,6 +66,12 @@ func _enter_state(statename: STATES):
 			Sprite.play("SPRINT")
 		STATES.SKID:
 			Sprite.play("SKID")
+		STATES.DASH:
+			rotation = velocity.angle()
+			Sprite.play("DASH")
+			await Sprite.animation_finished
+			_enter_state(STATES.JUMP)
+			rotation = 0
 
 func animate_jump():
 	if velocity.y >= 0:
