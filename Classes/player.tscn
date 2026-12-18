@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dtbi7bvsre028" path="res://Classes/N.png" id="2_pl7gc"]
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
 [ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
+[ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lnk"]
 
@@ -258,9 +259,11 @@ script/source = "extends AnimatedSprite2D
 
 var firing: bool = false
 var holding: bool = false
+var rope: bool = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	
 	
 	if ShotEffect.width > 0:
 		ShotEffect.top_level = true
@@ -281,7 +284,6 @@ func _process(_delta: float) -> void:
 			#print(\"rest\")
 
 		
-	print($\"../BulletDetector\".CoolDown)
 		
 	
 	if Input.is_action_just_released(\"Shoot\") and $\"../BulletDetector\".CoolDown <= 0:
@@ -292,14 +294,19 @@ func _process(_delta: float) -> void:
 	
 	
 func GrappleDash():
-	pass
-	# Glappledha dcoe
+	var tween = create_tween()
+	rope = true
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.tween_property($\"..\", \"velocity\", DirectionRay.target_position * 5, 0.8)
+	await tween.finished
+	rope = false
+	
 	
 func BulletDash():
 	if frame == 1:
 		$\"../BulletDetector\".CoolDown = 60
 		firing = true
-		print(frame)
+
 		holding = false
 		ShotEffect.width = 4
 		play(\"Fire\")
@@ -319,7 +326,6 @@ radius = 69.00725
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
-collision_layer = 3
 floor_constant_speed = true
 floor_snap_length = 10.2
 script = ExtResource("1_f3o5y")
@@ -367,3 +373,14 @@ shape = SubResource("CircleShape2D_rtl8c")
 debug_color = Color(1, 1, 1, 0.03529412)
 
 [node name="LaunchDir" type="RayCast2D" parent="BulletDetector" unique_id=2128060006]
+
+[node name="Reticl" type="Sprite2D" parent="BulletDetector" unique_id=418133971]
+top_level = true
+texture_filter = 1
+position = Vector2(1, 0)
+texture = ExtResource("6_1g5db")
+
+[node name="Rope" type="Line2D" parent="BulletDetector" unique_id=1162386600]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+default_color = Color(0.31764707, 0.31764707, 0.5568628, 1)
