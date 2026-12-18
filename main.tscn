@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c7ekcsq8f2va2"]
+
+[node name="Node2D" type="Node2D" unique_id=952240775]
+
+[node name="WAZZAAAAAAAAAA" type="Label" parent="." unique_id=12281893]
+offset_left = 359.0
+offset_top = 242.0
+offset_right = 787.0
+offset_bottom = 265.0
+text = "WAAZZZZZZZZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
