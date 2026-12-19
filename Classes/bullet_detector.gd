@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 		if Input.is_action_pressed("Shoot"):
 			var a = global_position
 			var b = get_global_mouse_position()
-			$LaunchDir.target_position = (a - b)
+			$LaunchDir.target_position = -(a - b)
 			$Reticl.global_position = $LaunchDir.target_position + global_position
 
 

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
 [ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
 [ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
+[ext_resource type="Texture2D" uid="uid://hxg2e4k076xw" path="res://Classes/Scarf.png" id="7_sp2vb"]
+[ext_resource type="Script" uid="uid://dyhf5qhrcsnqg" path="res://Classes/Trail.gd" id="8_jvepx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lnk"]
 
@@ -28,10 +30,6 @@ region = Rect2(128, 128, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
 atlas = ExtResource("2_pl7gc")
 region = Rect2(192, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(256, 128, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
 atlas = ExtResource("2_pl7gc")
@@ -115,9 +113,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sweqy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2hs0m")
 }],
 "loop": 0,
 "name": &"FALL",
@@ -198,10 +193,6 @@ animations = [{
 radius = 4.0
 height = 34.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(128, 64, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
 atlas = ExtResource("2_pl7gc")
 region = Rect2(256, 0, 64, 64)
@@ -221,9 +212,6 @@ region = Rect2(256, 0, 64, 64)
 [sub_resource type="SpriteFrames" id="SpriteFrames_jb4wf"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_op7ga")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pylmc")
 }],
@@ -336,9 +324,7 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"DASH"
-frame = 1
-frame_progress = 1.0
+animation = &"IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
@@ -347,7 +333,7 @@ shape = SubResource("CapsuleShape2D_grmq1")
 [node name="Bow" type="AnimatedSprite2D" parent="." unique_id=878810413]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jb4wf")
-animation = &"Hold"
+animation = &"Rest"
 script = SubResource("GDScript_i3pqv")
 
 [node name="Shot" type="Line2D" parent="Bow" unique_id=596941108]
@@ -384,3 +370,15 @@ texture = ExtResource("6_1g5db")
 points = PackedVector2Array(0, 0, 0, 0)
 width = 3.0
 default_color = Color(0.31764707, 0.31764707, 0.5568628, 1)
+
+[node name="Scarf1" type="Line2D" parent="." unique_id=446113703 node_paths=PackedStringArray("Anchor")]
+physics_interpolation_mode = 1
+z_index = -1
+texture_filter = 1
+width = 7.0
+texture = ExtResource("7_sp2vb")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("8_jvepx")
+Anchor = NodePath("..")
+Length = 3

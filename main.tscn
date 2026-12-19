@@ -2,18 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://bdlo1uxgfbfde" path="res://Classes/player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cobdijk5g506v" path="res://bullet.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://SuperCam.gd" id="2_h2yge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1996, 312)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1g5db"]
-size = Vector2(244, 628)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp2vb"]
-size = Vector2(244, 628)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvepx"]
-size = Vector2(244, 628)
 
 [node name="Node2D" type="Node2D" unique_id=952240775]
 
@@ -30,22 +22,10 @@ text = "WAAZZZZZZZZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 position = Vector2(68, 538)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=712200829]
-position = Vector2(944, 380)
-shape = SubResource("RectangleShape2D_1g5db")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D/CollisionShape2D2" unique_id=79302240]
-position = Vector2(858, 9)
-shape = SubResource("RectangleShape2D_sp2vb")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D/CollisionShape2D2" unique_id=2109300976]
-position = Vector2(442, -651)
-shape = SubResource("RectangleShape2D_jvepx")
-
 [node name="Player" parent="." unique_id=1319534909 instance=ExtResource("1_ig7tw")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2062426022]
-zoom = Vector2(2, 2)
+script = ExtResource("2_h2yge")
 
 [node name="Bullet" parent="." unique_id=1958568291 instance=ExtResource("2_0xm2m")]
 position = Vector2(179, 256)
