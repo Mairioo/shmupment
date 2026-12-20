@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bdlo1uxgfbfde"]
 
 [ext_resource type="Script" uid="uid://b7h5i1xmv4qo6" path="res://Classes/Player.gd" id="1_f3o5y"]
-[ext_resource type="Texture2D" uid="uid://bnr7vxqtexa1m" path="res://Classes/Ndash.png" id="2_7tksu"]
 [ext_resource type="Texture2D" uid="uid://dtbi7bvsre028" path="res://Classes/N.png" id="2_pl7gc"]
+[ext_resource type="Texture2D" uid="uid://c3qbk0q3p0jd5" path="res://sprites/Junie/slice.png" id="2_w78nm"]
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
-[ext_resource type="Texture2D" uid="uid://bqr6s48j4c468" path="res://sprites/junie spritesheet.webp" id="4_o5f2g"]
+[ext_resource type="Texture2D" uid="uid://bqr6s48j4c468" path="res://sprites/Junie/junie spritesheet.webp" id="4_o5f2g"]
 [ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
+[ext_resource type="Texture2D" uid="uid://dgskbtce4tqyy" path="res://sprites/Junie/Fullv1.png" id="5_s2lqw"]
 [ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
 [ext_resource type="Texture2D" uid="uid://d4ldfnnqplv6d" path="res://Classes/chain_link.png" id="7_o5f2g"]
 [ext_resource type="Texture2D" uid="uid://hxg2e4k076xw" path="res://Classes/Scarf.png" id="7_sp2vb"]
@@ -13,13 +14,17 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lnk"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1g5db"]
-atlas = ExtResource("2_7tksu")
-region = Rect2(128, 0, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_visre"]
+atlas = ExtResource("2_w78nm")
+region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sp2vb"]
-atlas = ExtResource("2_7tksu")
-region = Rect2(192, 0, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq3hh"]
+atlas = ExtResource("2_w78nm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyhid"]
+atlas = ExtResource("2_w78nm")
+region = Rect2(0, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_pl7gc")
@@ -69,29 +74,29 @@ region = Rect2(256, 64, 64, 64)
 atlas = ExtResource("2_pl7gc")
 region = Rect2(0, 128, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
-atlas = ExtResource("2_pl7gc")
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cqci"]
+atlas = ExtResource("5_s2lqw")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbh5v"]
+atlas = ExtResource("5_s2lqw")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlw1f"]
+atlas = ExtResource("5_s2lqw")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s26wu"]
+atlas = ExtResource("5_s2lqw")
 region = Rect2(0, 192, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(64, 192, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_iacjc"]
+atlas = ExtResource("5_s2lqw")
+region = Rect2(256, 192, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(128, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(192, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(128, 256, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jm5j8"]
-atlas = ExtResource("2_pl7gc")
-region = Rect2(192, 256, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjehr"]
+atlas = ExtResource("5_s2lqw")
+region = Rect2(320, 192, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
 atlas = ExtResource("2_pl7gc")
@@ -109,10 +114,13 @@ region = Rect2(64, 256, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1g5db")
+"texture": SubResource("AtlasTexture_visre")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sp2vb")
+"texture": SubResource("AtlasTexture_xq3hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyhid")
 }],
 "loop": 0,
 "name": &"DASH",
@@ -176,16 +184,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_urp6f")
+"texture": SubResource("AtlasTexture_6cqci")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bwjto")
+"texture": SubResource("AtlasTexture_kbh5v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_606se")
+"texture": SubResource("AtlasTexture_xlw1f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u1c27")
+"texture": SubResource("AtlasTexture_s26wu")
 }],
 "loop": 1,
 "name": &"RUN",
@@ -193,10 +201,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_q13i1")
+"texture": SubResource("AtlasTexture_iacjc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jm5j8")
+"texture": SubResource("AtlasTexture_yjehr")
 }],
 "loop": 1,
 "name": &"SKID",
@@ -327,7 +335,7 @@ func BulletDash():
 		ShotEffect.width = 4
 		play(\"Fire\")
 		Engine.time_scale = 1
-		player.velocity += DirectionRay.target_position * 20
+		player.velocity += DirectionRay.target_position.normalized() * 1000
 		player._enter_state(player.STATES.DASH)
 		await animation_finished
 		firing = false
@@ -335,10 +343,56 @@ func BulletDash():
 		firing = false
 		holding = false
 		Engine.time_scale = 1
+
+
+func _on_dash_damage_hb_area_entered(_area: Area2D) -> void:
+	if player.Current_State == 6:
+		player.camera.add_trauma(0.3)
+		$\"../Particles/DashHit\".rotation = player.velocity.angle()
+		$\"../Particles/DashHit\".restart()
+		$\"../Particles/DashHit\".emitting = true
+		player.set_physics_process(false)
+		await get_tree().create_timer(0.4).timeout
+		player.set_physics_process(true)
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rtl8c"]
 radius = 69.00725
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w78nm"]
+size = Vector2(40, 43)
+
+[sub_resource type="Curve" id="Curve_s2lqw"]
+_data = [Vector2(0.00803858, 1), 0.0, 0.0, 0, 0, Vector2(0.85048234, 0.9978814), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_lquwl"]
+curve = SubResource("Curve_s2lqw")
+
+[sub_resource type="Gradient" id="Gradient_2h5g0"]
+offsets = PackedFloat32Array(0, 0.99242425)
+colors = PackedColorArray(0.47843137, 0.7254902, 1, 1, 0.3137255, 0.3137255, 0.54509807, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bvp3"]
+gradient = SubResource("Gradient_2h5g0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_visre"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 14.482
+initial_velocity_min = 26.599998
+initial_velocity_max = 159.56999
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 7.0
+scale_over_velocity_min = 2.0
+scale_over_velocity_max = 6.0
+color_ramp = SubResource("GradientTexture1D_1bvp3")
+alpha_curve = SubResource("CurveTexture_lquwl")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
@@ -352,7 +406,8 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"REEL"
+animation = &"SPRINT"
+frame_progress = 0.3383074
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
@@ -412,3 +467,33 @@ joint_mode = 2
 script = ExtResource("8_jvepx")
 Anchor = NodePath("..")
 Length = 3
+
+[node name="Label" type="Label" parent="." unique_id=330619876]
+offset_left = -41.0
+offset_top = -51.0
+offset_right = 55.0
+offset_bottom = -28.0
+text = "SOMETHING"
+
+[node name="DashDamageHB" type="Area2D" parent="." unique_id=648889382]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DashDamageHB" unique_id=376481219]
+visible = false
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_w78nm")
+debug_color = Color(0, 0.7921569, 0.36862746, 0.15294118)
+
+[node name="Particles" type="Node2D" parent="." unique_id=1216522365]
+
+[node name="DashHit" type="GPUParticles2D" parent="Particles" unique_id=821153518 groups=["Player Particles"]]
+process_mode = 3
+emitting = false
+amount = 32
+lifetime = 0.68
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_visre")
+
+[connection signal="area_entered" from="DashDamageHB" to="Bow" method="_on_dash_damage_hb_area_entered"]

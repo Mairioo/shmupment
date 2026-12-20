@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqr6s48j4c468"
-path="res://.godot/imported/junie spritesheet.webp-92111dad55e967f6b2d2056252a64075.ctex"
+uid="uid://dgskbtce4tqyy"
+path="res://.godot/imported/Fullv1.png-9fe59337a1bef6aeda233f0a2712172d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/junie spritesheet.webp"
-dest_files=["res://.godot/imported/junie spritesheet.webp-92111dad55e967f6b2d2056252a64075.ctex"]
+source_file="res://sprites/Junie/Fullv1.png"
+dest_files=["res://.godot/imported/Fullv1.png-9fe59337a1bef6aeda233f0a2712172d.ctex"]
 
 [params]
 

@@ -16,10 +16,12 @@ func _process(_delta: float) -> void:
 	
 	for area in get_overlapping_areas():
 		if CoolDown <= 0:
-			Engine.time_scale = 0.5
+			if not $"..".is_on_floor():
+				Engine.time_scale = 0.5
 			var a = global_position
 			var b = area.global_position
 			$LaunchDir.target_position = -(a - b)
+			$Reticl.global_position = $LaunchDir.target_position + global_position
 	if len(get_overlapping_areas()) < 1 or CoolDown > 0:
 		Engine.time_scale = 1
 		if Input.is_action_pressed("Shoot"):

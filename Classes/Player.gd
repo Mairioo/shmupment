@@ -7,17 +7,30 @@ class_name Player extends CharacterBody2D
 @export var JUMP_VELOCITY = -400.0
 @export var Gravity: Vector2 = Vector2(0, 980)
 
+@export var camera: Camera2D
+
 enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID, DASH, REEL}
 var Current_State = STATES.IDLE
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_released("Shoot") and not is_on_floor():
-		_enter_state(STATES.REEL)
+	$Label.text = STATES.find_key(Current_State)
+	
+	
+	#if Input.is_action_just_released("Shoot") and not is_on_floor():
+	#	_enter_state(STATES.REEL)
 
 	if not is_on_floor():
 		if Current_State != STATES.DASH:
 			_enter_state(STATES.JUMP)
 		velocity += Gravity * delta
+		
+	
+	if is_on_floor():
+		var normal = get_floor_normal()
+		var target_angle = normal.angle() + PI/2
+		Sprite.rotation = lerp_angle(Sprite.rotation, target_angle, 0.2)
+	else:
+		Sprite.rotation = lerp_angle(Sprite.rotation, 0, 0.1)
 
 
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
@@ -25,8 +38,6 @@ func _physics_process(delta: float) -> void:
 	
 	var direction := Input.get_axis("ui_left", "ui_right")
 	
-	if Current_State == STATES.JUMP or Current_State or is_on_floor():
-		rotation = move_toward(rotation, 0, delta)
 
 	
 	
@@ -70,13 +81,18 @@ func _enter_state(statename: STATES):
 		STATES.SKID:
 			Sprite.play("SKID")
 		STATES.DASH:
-			rotation = velocity.angle()
+			Sprite.flip_h = false
+			if velocity.x < 0:
+				Sprite.flip_v = true
+			else:
+				Sprite.flip_v = false
+			Sprite.rotation = velocity.angle()
 			Sprite.play("DASH")
 			await Sprite.animation_finished
+			Sprite.flip_v = false
 			_enter_state(STATES.JUMP)
-			rotation = 0
 		STATES.REEL:
-			print("REEL")
+
 			Sprite.play("REEL")
 
 func animate_jump():
