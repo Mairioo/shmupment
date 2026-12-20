@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://SuperCam.gd" id="2_h2yge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(1996, 312)
+size = Vector2(2846, 312)
 
 [node name="Node2D" type="Node2D" unique_id=952240775]
 
@@ -19,7 +19,7 @@ text = "WAAZZZZZZZZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1271593419]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1260276755]
-position = Vector2(68, 538)
+position = Vector2(493, 538)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="Player" parent="." unique_id=1319534909 instance=ExtResource("1_ig7tw")]
@@ -29,3 +29,9 @@ script = ExtResource("2_h2yge")
 
 [node name="Bullet" parent="." unique_id=1958568291 instance=ExtResource("2_0xm2m")]
 position = Vector2(179, 256)
+
+[node name="Bullet2" parent="." unique_id=1497284453 instance=ExtResource("2_0xm2m")]
+position = Vector2(291, 193)
+
+[node name="Bullet3" parent="." unique_id=2011076753 instance=ExtResource("2_0xm2m")]
+position = Vector2(101, 170)

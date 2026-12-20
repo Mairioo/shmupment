@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bnr7vxqtexa1m" path="res://Classes/Ndash.png" id="2_7tksu"]
 [ext_resource type="Texture2D" uid="uid://dtbi7bvsre028" path="res://Classes/N.png" id="2_pl7gc"]
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
+[ext_resource type="Texture2D" uid="uid://bqr6s48j4c468" path="res://sprites/junie spritesheet.webp" id="4_o5f2g"]
 [ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
 [ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
 [ext_resource type="Texture2D" uid="uid://d4ldfnnqplv6d" path="res://Classes/chain_link.png" id="7_o5f2g"]
@@ -47,6 +48,18 @@ region = Rect2(128, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
 atlas = ExtResource("2_pl7gc")
 region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w78nm"]
+atlas = ExtResource("4_o5f2g")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2lqw"]
+atlas = ExtResource("4_o5f2g")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h5g0"]
+atlas = ExtResource("4_o5f2g")
+region = Rect2(448, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
 atlas = ExtResource("2_pl7gc")
@@ -135,6 +148,20 @@ animations = [{
 "loop": 1,
 "name": &"IDLE",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_w78nm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2lqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h5g0")
+}],
+"loop": 0,
+"name": &"REEL",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -245,7 +272,8 @@ script/source = "extends AnimatedSprite2D
 
 @onready var ShotEffect: Line2D = $Shot
 @onready var DirectionRay: RayCast2D = $\"../BulletDetector/LaunchDir\"
-
+@onready var player = $\"..\"
+@onready var player_sprite = $\"../Sprite\"
 var firing: bool = false
 var holding: bool = false
 var rope: bool = false
@@ -271,11 +299,10 @@ func _process(_delta: float) -> void:
 		if not firing and not holding:
 			play(\"Rest\")
 			#print(\"rest\")
-
 		
 		
-	
 	if Input.is_action_just_released(\"Shoot\") and $\"../BulletDetector\".CoolDown <= 0:
+		player._enter_state(player.STATES.REEL)
 		if len($\"../BulletDetector\".get_overlapping_areas()) > 0:
 			BulletDash()
 		else:
@@ -286,7 +313,7 @@ func GrappleDash():
 	var tween = create_tween()
 	rope = true
 	tween.set_trans(Tween.TRANS_BACK)
-	tween.tween_property($\"..\", \"velocity\", DirectionRay.target_position * 5, 0.8)
+	tween.tween_property(player, \"velocity\", DirectionRay.target_position * 5, 0.8)
 	await tween.finished
 	rope = false
 	
@@ -300,8 +327,8 @@ func BulletDash():
 		ShotEffect.width = 4
 		play(\"Fire\")
 		Engine.time_scale = 1
-		$\"..\".velocity += DirectionRay.target_position * 20
-		$\"..\"._enter_state($\"..\".STATES.DASH)
+		player.velocity += DirectionRay.target_position * 20
+		player._enter_state(player.STATES.DASH)
 		await animation_finished
 		firing = false
 	else:
@@ -325,7 +352,7 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"IDLE"
+animation = &"REEL"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)

@@ -3,7 +3,6 @@ extends Area2D
 var CoolDown: int = 60
 
 @onready var rope = $Rope
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
@@ -21,7 +20,6 @@ func _process(_delta: float) -> void:
 			var a = global_position
 			var b = area.global_position
 			$LaunchDir.target_position = -(a - b)
-		
 	if len(get_overlapping_areas()) < 1 or CoolDown > 0:
 		Engine.time_scale = 1
 		if Input.is_action_pressed("Shoot"):
@@ -29,7 +27,7 @@ func _process(_delta: float) -> void:
 			var b = get_global_mouse_position()
 			$LaunchDir.target_position = -(a - b)
 			$Reticl.global_position = $LaunchDir.target_position + global_position
-
+			
 
 func draw_rope(start_global: Vector2, end_global: Vector2) -> void:
 	rope.points = PackedVector2Array([
