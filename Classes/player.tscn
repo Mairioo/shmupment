@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
 [ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
 [ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
+[ext_resource type="Texture2D" uid="uid://d4ldfnnqplv6d" path="res://Classes/chain_link.png" id="7_o5f2g"]
 [ext_resource type="Texture2D" uid="uid://hxg2e4k076xw" path="res://Classes/Scarf.png" id="7_sp2vb"]
 [ext_resource type="Script" uid="uid://dyhf5qhrcsnqg" path="res://Classes/Trail.gd" id="8_jvepx"]
 
@@ -367,9 +368,11 @@ position = Vector2(1, 0)
 texture = ExtResource("6_1g5db")
 
 [node name="Rope" type="Line2D" parent="BulletDetector" unique_id=1162386600]
+texture_filter = 1
+texture_repeat = 2
 points = PackedVector2Array(0, 0, 0, 0)
-width = 3.0
-default_color = Color(0.31764707, 0.31764707, 0.5568628, 1)
+texture = ExtResource("7_o5f2g")
+texture_mode = 1
 
 [node name="Scarf1" type="Line2D" parent="." unique_id=446113703 node_paths=PackedStringArray("Anchor")]
 physics_interpolation_mode = 1
