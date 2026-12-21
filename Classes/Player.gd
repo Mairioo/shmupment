@@ -21,6 +21,8 @@ func _physics_process(delta: float) -> void:
 		if Current_State != STATES.DASH and Current_State != STATES.REEL:
 			if velocity.y < 0:
 				_enter_state(STATES.JUMP)
+				if Input.is_action_just_released("Jump"):
+					velocity.y /= 3
 			else:
 				_enter_state(STATES.FALL)
 		velocity += Gravity * delta

@@ -99,10 +99,6 @@ region = Rect2(320, 128, 64, 64)
 atlas = ExtResource("5_s2lqw")
 region = Rect2(192, 192, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ilmyt"]
-atlas = ExtResource("5_s2lqw")
-region = Rect2(256, 192, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
 atlas = ExtResource("2_pl7gc")
 region = Rect2(256, 192, 64, 64)
@@ -222,9 +218,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r0rjk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ilmyt")
 }],
 "loop": 1,
 "name": &"SKID",
@@ -441,7 +434,6 @@ radius = 85.052925
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
-floor_constant_speed = true
 floor_snap_length = 10.2
 script = ExtResource("1_f3o5y")
 Sprite = NodePath("Sprite")
@@ -451,7 +443,7 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"DASH"
+animation = &"SKID"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
