@@ -375,7 +375,7 @@ func GrappleDash():
 func BulletDash():
 	$\"../GrappleDetector\".CoolDown = 60
 	firing = true
-
+	SoundManager.play_sound(\"res://sfx/parry sfx.mp3\",-6.5)
 	holding = false
 	play(\"Fire\")
 	Engine.time_scale = 1

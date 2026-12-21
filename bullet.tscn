@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cobdijk5g506v"]
 
 [ext_resource type="Texture2D" uid="uid://c13046j5u0tb8" path="res://icon.svg" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://bfb0ew8v6nhxb" path="res://enemy_blueprint.gd" id="1_v8qja"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 13.152946
@@ -8,6 +9,7 @@ radius = 13.152946
 [node name="Bullet" type="Area2D" unique_id=1958568291]
 collision_layer = 2
 collision_mask = 0
+script = ExtResource("1_v8qja")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1714194229]
 position = Vector2(1.9073486e-06, 9.536743e-07)

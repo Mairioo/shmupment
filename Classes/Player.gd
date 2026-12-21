@@ -49,6 +49,8 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not direction and Current_State != STATES.REEL:
 		_enter_state(STATES.IDLE)
 	if is_on_floor() and direction and Current_State != STATES.REEL:
+		# dont uncomment unless you hate having hearing
+		#play_sound("res://sfx/walk sfx.mp3",-7.0)
 		if (direction == -1 and velocity.x > 0) or (direction == 1 and velocity.x < 0):
 			_enter_state(STATES.SKID)
 		else:
@@ -70,39 +72,72 @@ func _physics_process(delta: float) -> void:
 			Sprite.flip_v = true
 		else:
 			Sprite.flip_v = false
-		print("flip")
 	move_and_slide()
 
-
+func play_sound(sound:String,volume:float):
+	var sfx = AudioStreamPlayer.new()
+	if not sfx.playing:
+		var stream = load(sound)
+		sfx.set_stream(stream)
+		sfx.volume_db = volume
+		add_child(sfx)
+		sfx.play()
+		
 func _enter_state(statename: STATES):
 	#if Current_State == statename: return
 	Current_State = statename
-	match statename:
-		STATES.IDLE:
-			Sprite.play("IDLE")
-		STATES.JUMP:
-			animate_jump()
-		STATES.FALL:
-			animate_jump()
-		STATES.RUN:
-			Sprite.play("STARTRUN")
-			await Sprite.animation_finished
-			Sprite.play("RUN")
-		STATES.SPRINT:
-			Sprite.play("SPRINT")
-		STATES.SKID:
-			Sprite.play("SKID")
-		STATES.DASH:
-			Sprite.rotation = velocity.angle()
-			Sprite.play("DASH")
-			await Sprite.animation_finished
-			Sprite.flip_v = false
-			_enter_state(STATES.JUMP)
-		STATES.REEL:
-			Sprite.rotation = velocity.angle()
-			Sprite.play("REEL")
-			await Sprite.animation_finished
-			_enter_state(STATES.JUMP)
+	# this for loop shi has the POTENTIAL to be cleaner... 
+	#why the hell do we have STARTRUN btw if we just merge that into the normal run animation we'll be golden...
+	# oh yeah and its kinda broken lol sowwie
+	for state in STATES.values():
+		if state == statename:
+			Current_State = state
+			if state == STATES.RUN:
+				Sprite.play("STARTRUN")
+				await Sprite.animation_finished
+				Sprite.play("RUN")
+			elif state == STATES.DASH:
+				Sprite.rotation = velocity.angle()
+				Sprite.play("DASH")
+				await Sprite.animation_finished
+				Sprite.flip_v = false
+				_enter_state(STATES.JUMP)
+			elif state == STATES.REEL:
+				Sprite.rotation = velocity.angle()
+				Sprite.play("REEL")
+				await Sprite.animation_finished
+				_enter_state(STATES.JUMP)
+			elif state == STATES.FALL or STATES.JUMP:
+				animate_jump()
+			else:
+				Sprite.play(state)
+				
+	#match statename:
+	#	STATES.IDLE:
+	#		Sprite.play("IDLE")
+	#	STATES.JUMP:
+	#		animate_jump()
+	#	STATES.FALL:
+	#		animate_jump()
+	#	STATES.RUN:
+	#		Sprite.play("STARTRUN")
+	#		await Sprite.animation_finished
+	#		Sprite.play("RUN")
+	#	STATES.SPRINT:
+	#		Sprite.play("SPRINT")
+	#	STATES.SKID:
+	#		Sprite.play("SKID")
+	#	STATES.DASH:
+	#		Sprite.rotation = velocity.angle()
+	#		Sprite.play("DASH")
+	#		await Sprite.animation_finished
+	#		Sprite.flip_v = false
+	#		_enter_state(STATES.JUMP)
+	#	STATES.REEL:
+	#		Sprite.rotation = velocity.angle()
+	#		Sprite.play("REEL")
+	#		await Sprite.animation_finished
+	#		_enter_state(STATES.JUMP)
 
 func animate_jump():
 	if velocity.y >= 0:
