@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	#	_enter_state(STATES.REEL)
 
 	if not is_on_floor():
-		if Current_State != STATES.DASH:
+		if Current_State != STATES.DASH and Current_State != STATES.REEL:
 			_enter_state(STATES.JUMP)
 		velocity += Gravity * delta
 		
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 		var normal = get_floor_normal()
 		var target_angle = normal.angle() + PI/2
 		Sprite.rotation = lerp_angle(Sprite.rotation, target_angle, 0.2)
-	else:
+	elif Current_State != 6:
 		Sprite.rotation = lerp_angle(Sprite.rotation, 0, 0.1)
 
 
@@ -46,21 +46,31 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED/20)
 
-	if is_on_floor() and not direction:
+	if is_on_floor() and not direction and Current_State != STATES.REEL:
 		_enter_state(STATES.IDLE)
-	if is_on_floor() and direction:
+	if is_on_floor() and direction and Current_State != STATES.REEL:
 		if (direction == -1 and velocity.x > 0) or (direction == 1 and velocity.x < 0):
 			_enter_state(STATES.SKID)
 		else:
 			if abs(velocity.x) <= SPEED:
-				_enter_state(STATES.RUN)
+				if Current_State != 1:
+					_enter_state(STATES.RUN)
 			else:
 				_enter_state(STATES.SPRINT)
 	
-	if direction == 1:
+	if Current_State != STATES.DASH and Current_State != STATES.REEL:
+		Sprite.flip_v = false
+		if direction == 1:
+			Sprite.flip_h = false
+		elif direction == -1:
+			Sprite.flip_h = true
+	elif Current_State == STATES.DASH or Current_State == STATES.REEL:
 		Sprite.flip_h = false
-	elif direction == -1:
-		Sprite.flip_h = true
+		if velocity.x < 0:
+			Sprite.flip_v = true
+		else:
+			Sprite.flip_v = false
+		print("flip")
 	move_and_slide()
 
 
@@ -75,25 +85,24 @@ func _enter_state(statename: STATES):
 		STATES.FALL:
 			animate_jump()
 		STATES.RUN:
+			Sprite.play("STARTRUN")
+			await Sprite.animation_finished
 			Sprite.play("RUN")
 		STATES.SPRINT:
 			Sprite.play("SPRINT")
 		STATES.SKID:
 			Sprite.play("SKID")
 		STATES.DASH:
-			Sprite.flip_h = false
-			if velocity.x < 0:
-				Sprite.flip_v = true
-			else:
-				Sprite.flip_v = false
 			Sprite.rotation = velocity.angle()
 			Sprite.play("DASH")
 			await Sprite.animation_finished
 			Sprite.flip_v = false
 			_enter_state(STATES.JUMP)
 		STATES.REEL:
-
+			Sprite.rotation = velocity.angle()
 			Sprite.play("REEL")
+			await Sprite.animation_finished
+			_enter_state(STATES.JUMP)
 
 func animate_jump():
 	if velocity.y >= 0:
