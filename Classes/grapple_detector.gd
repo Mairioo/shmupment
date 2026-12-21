@@ -5,6 +5,7 @@ var CoolDown: int = 60
 @onready var rope = $Rope
 @onready var LaunchVector: RayCast2D = $LaunchDir
 @onready var Reticle = $"../Reticl"
+@onready var Character = $".."
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -22,7 +23,8 @@ func _process(_delta: float) -> void:
 			var a = global_position
 			var b = area.global_position
 			LaunchVector.target_position = -(a - b)
-			Reticle.global_position = LaunchVector.target_position + global_position
+			if !$"../Bow".rope:
+				Reticle.global_position = LaunchVector.target_position + global_position
 	if len(get_overlapping_areas()) < 1 or CoolDown > 0:
 		Engine.time_scale = 1
 		if Input.is_action_pressed("Shoot"):

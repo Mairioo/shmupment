@@ -352,7 +352,7 @@ func _process(_delta: float) -> void:
 	
 	print(len($\"../GrappleDetector\".get_overlapping_areas()))
 
-	if Input.is_action_just_pressed(\"Shoot\") and $\"../GrappleDetector\".CoolDown <= 0:
+	if Input.is_action_just_released(\"Shoot\") and $\"../GrappleDetector\".CoolDown <= 0:
 		if len($\"../GrappleDetector\".get_overlapping_areas()) > 0:
 			player._enter_state(player.STATES.REEL)
 			GrappleDash()
@@ -451,7 +451,7 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"STARTRUN"
+animation = &"DASH"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
