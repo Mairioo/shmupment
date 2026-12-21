@@ -434,6 +434,7 @@ radius = 85.052925
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
+collision_layer = 4
 floor_snap_length = 10.2
 script = ExtResource("1_f3o5y")
 Sprite = NodePath("Sprite")
