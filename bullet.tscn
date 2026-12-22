@@ -3,20 +3,34 @@
 [ext_resource type="Texture2D" uid="uid://c13046j5u0tb8" path="res://icon.svg" id="1_v7oki"]
 [ext_resource type="Script" uid="uid://bfb0ew8v6nhxb" path="res://enemy_blueprint.gd" id="1_v8qja"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8qja"]
+bg_color = Color(1, 0, 0, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
-radius = 13.152946
+radius = 17.685598
 
 [node name="Sprite2D" type="Sprite2D" unique_id=1714194229]
 position = Vector2(1.9073486e-06, 9.536743e-07)
 scale = Vector2(0.24218749, 0.24999999)
 texture = ExtResource("1_v7oki")
+script = ExtResource("1_v8qja")
+health = 100
+damage = 15
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=249602726]
+offset_left = -74.322586
+offset_top = -92.000015
+offset_right = 75.677414
+offset_bottom = -72.000015
+theme_override_styles/fill = SubResource("StyleBoxFlat_v8qja")
+value = 100.0
+show_percentage = false
 
 [node name="Bullet" type="Area2D" parent="." unique_id=1958568291]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_v8qja")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet" unique_id=1203438479]
+[node name="hurt_box" type="CollisionShape2D" parent="Bullet" unique_id=1203438479]
 position = Vector2(2, 0)
 scale = Vector2(1.7691786, 1.7691786)
 shape = SubResource("CircleShape2D_ig7tw")

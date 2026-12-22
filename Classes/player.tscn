@@ -5,13 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://c3qbk0q3p0jd5" path="res://sprites/Junie/slice.png" id="2_w78nm"]
 [ext_resource type="Texture2D" uid="uid://bfghshyge0q5" path="res://Classes/light.webp" id="3_f3o5y"]
 [ext_resource type="Texture2D" uid="uid://bqr6s48j4c468" path="res://sprites/Junie/junie spritesheet.webp" id="4_o5f2g"]
-[ext_resource type="Script" uid="uid://c7e7nfhbgvuws" path="res://Classes/bullet_detector.gd" id="4_y42wv"]
 [ext_resource type="Texture2D" uid="uid://dgskbtce4tqyy" path="res://sprites/Junie/Fullv1.png" id="5_s2lqw"]
 [ext_resource type="Texture2D" uid="uid://ceysirxedicr4" path="res://Classes/Reticl.png" id="6_1g5db"]
 [ext_resource type="Texture2D" uid="uid://d4ldfnnqplv6d" path="res://Classes/chain_link.png" id="7_o5f2g"]
 [ext_resource type="Texture2D" uid="uid://hxg2e4k076xw" path="res://Classes/Scarf.png" id="7_sp2vb"]
 [ext_resource type="Script" uid="uid://dyhf5qhrcsnqg" path="res://Classes/Trail.gd" id="8_jvepx"]
 [ext_resource type="Script" uid="uid://b5l2l0fd7ba8f" path="res://Classes/grapple_detector.gd" id="12_2h5g0"]
+[ext_resource type="Script" uid="uid://xho4p6n0vjln" path="res://Classes/health_bar.gd" id="13_visre"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lnk"]
 
@@ -316,10 +316,12 @@ script/source = "extends AnimatedSprite2D
 @onready var DirectionRay: RayCast2D = $\"../GrappleDetector/LaunchDir\"
 @onready var player = $\"..\"
 @onready var player_sprite = $\"../Sprite\"
+@onready var health = $\"../health_bar\"
 var firing: bool = false
 var holding: bool = false
 var rope: bool = false
-
+# just a testing thing for now.
+var player_damage = 15 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
@@ -354,7 +356,8 @@ func _process(_delta: float) -> void:
 		if len($\"../BulletDetector\".get_overlapping_areas()) > 0:
 			BulletDash()
 	
-	
+func get_dmg_amount():
+	return player_damage
 func GrappleDash():
 	var tween = create_tween()
 	player._enter_state(7)
@@ -389,6 +392,8 @@ func _on_dash_damage_hb_area_entered(_area: Area2D) -> void:
 		player.set_physics_process(false)
 		await get_tree().create_timer(0.4).timeout
 		player.set_physics_process(true)
+	else:
+		health.take_damage(10)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w78nm"]
@@ -431,6 +436,9 @@ radius = 183.00273
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rtl8c"]
 radius = 85.052925
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2h5g0"]
+bg_color = Color(1, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
 z_index = 2
@@ -493,7 +501,6 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DashDamageHB" unique_id=376481219]
-visible = false
 position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_w78nm")
 debug_color = Color(0, 0.7921569, 0.36862746, 0.15294118)
@@ -530,7 +537,6 @@ debug_color = Color(0, 11.708403, 13.469126, 0.03137255)
 [node name="BulletDetector" type="Area2D" parent="." unique_id=79403275]
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("4_y42wv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletDetector" unique_id=184869793]
 shape = SubResource("CircleShape2D_rtl8c")
@@ -541,5 +547,15 @@ top_level = true
 texture_filter = 1
 position = Vector2(1, 0)
 texture = ExtResource("6_1g5db")
+
+[node name="health_bar" type="ProgressBar" parent="." unique_id=2126296126]
+offset_left = -37.0
+offset_top = -68.0
+offset_right = 43.0
+offset_bottom = -49.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_2h5g0")
+value = 100.0
+show_percentage = false
+script = ExtResource("13_visre")
 
 [connection signal="area_entered" from="DashDamageHB" to="Bow" method="_on_dash_damage_hb_area_entered"]

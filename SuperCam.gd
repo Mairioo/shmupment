@@ -21,7 +21,6 @@ func _process(delta: float) -> void:
 		tween.tween_property(self,"position",player.position,3).set_trans(Tween.TRANS_BACK)
 		tweening = true
 		await tween.finished
-	#offset = offset.move_toward(Vector2(150 * Character.velocity.normalized().x, 150 * Character.velocity.normalized().y), 2)
 	if trauma:
 		trauma = max(trauma - decay * delta, 0)
 		shake()
