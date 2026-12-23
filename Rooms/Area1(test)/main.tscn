@@ -70,12 +70,15 @@ script = ExtResource("2_dr586")
 
 [node name="Bullet" parent="." unique_id=1958568291 instance=ExtResource("3_jtfvn")]
 position = Vector2(-231, 244)
+script = null
 
 [node name="Bullet2" parent="." unique_id=1497284453 instance=ExtResource("3_jtfvn")]
 position = Vector2(400, 250)
+script = null
 
 [node name="Bullet3" parent="." unique_id=2011076753 instance=ExtResource("3_jtfvn")]
 position = Vector2(178, -37)
+script = null
 
 [node name="Level" type="TileMapLayer" parent="." unique_id=1489949757]
 texture_filter = 1

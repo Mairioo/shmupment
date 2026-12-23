@@ -1,6 +1,16 @@
 class_name Transitioner extends Area2D 
 
+
+# TODO here
+#maybe change this system idk if it's good
+#find a away to reference the player and spawn them
+# change color
+
+
 @export var Exit_Path: PackedScene
+@export var ID: int = 1 # the id to reference when spawing the player
+@export var ExitID: int = 1 # the id to spawn the player at when loading the new scene
+
 
 func _ready() -> void:
 	set_collision_mask_value(1, false)

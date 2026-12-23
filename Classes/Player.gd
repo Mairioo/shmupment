@@ -9,7 +9,7 @@ class_name Player extends CharacterBody2D
 
 @export var camera: Camera2D
 
-enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID, DASH, REEL}
+enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID, DASH, REEL, ATTACK}
 var Current_State = STATES.IDLE
 
 func _physics_process(delta: float) -> void:
@@ -37,9 +37,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := Input.get_axis("Left", "Right")
 	
-
+	if Current_State != STATES.DASH:
+		if Input.is_action_just_pressed("Attack"):
+			_enter_state(STATES.ATTACK)
 	
 	
 	if direction:
@@ -47,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED/20)
 
-	if is_on_floor() and not direction and Current_State != STATES.REEL:
+	if is_on_floor() and not direction and Current_State != STATES.REEL and Current_State != STATES.ATTACK:
 		_enter_state(STATES.IDLE)
 	if is_on_floor() and direction and Current_State != STATES.REEL:
 		# dont uncomment unless you hate having hearing
@@ -115,6 +117,10 @@ func _enter_state(statename: STATES):
 			Sprite.play("REEL")
 			await Sprite.animation_finished
 			_enter_state(STATES.JUMP)
+		STATES.ATTACK:
+			Sprite.play("ATTACK")
+			await Sprite.animation_finished
+			_enter_state(STATES.IDLE)
 
 func animate_jump():
 	if velocity.y >= 0:
