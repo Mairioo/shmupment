@@ -379,10 +379,12 @@ func _process(_delta: float) -> void:
 			player._enter_state(player.STATES.REEL)
 			GrappleDash()
 
-	if Input.is_action_just_pressed(\"Dash\"):
+	
+	
+	if Input.is_action_just_released(\"Dash\"):
 		if len($\"../BulletDetector\".get_overlapping_areas()) > 0:
 			BulletDash()
-	
+
 func get_dmg_amount():
 	return player_damage
 func GrappleDash():
@@ -467,7 +469,7 @@ radius = 85.052925
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2h5g0"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite")]
+[node name="Player" type="CharacterBody2D" unique_id=1319534909 node_paths=PackedStringArray("Sprite") groups=["Player"]]
 z_index = 2
 collision_layer = 4
 floor_snap_length = 10.2
@@ -479,7 +481,7 @@ metadata/_custom_type_script = "uid://b7h5i1xmv4qo6"
 texture_filter = 1
 material = SubResource("ShaderMaterial_r7lnk")
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"ATTACK"
+animation = &"STARTRUN"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825107466]
 position = Vector2(0, 4)
@@ -497,6 +499,14 @@ position = Vector2(15, -1)
 rotation = -0.7853982
 points = PackedVector2Array(500, 0, 10, 1)
 width = 0.0
+default_color = Color(0.24705882, 0.24705882, 0.45490196, 1)
+
+[node name="Angle" type="Line2D" parent="Bow" unique_id=810408497]
+top_level = true
+position = Vector2(15, -1)
+rotation = -0.7853982
+points = PackedVector2Array(500, 0, 0, 0)
+width = 5.0
 default_color = Color(0.24705882, 0.24705882, 0.45490196, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=261490317]

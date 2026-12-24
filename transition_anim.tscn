@@ -6,13 +6,31 @@
 script/source = "extends CanvasLayer
 @onready var Colorrect = $Color
 @onready var player = $AnimationPlayer
+var JuniePreload = preload(\"res://Classes/player.tscn\")
 
-func Animate(Scene: PackedScene, color: Color):
+func Animate(Scene: PackedScene, color: Color, id: int):
 	Colorrect.modulate = color
 	player.play(\"New\")
 	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_packed(Scene)
+	var Junie = JuniePreload.instantiate()
+	# ok so i have no idea what the issue is here
+		# im trying to get all the nodes in the \"scenetransitionerarea\" group so i can match their ids to the one requseted in the function
+		# but godot won't load them fast enough or something, cause it won't return them
+		
+		# my proposed solutions are: 
+		# 1. Use a global
+		# 2. Use a loading screen
+		
+		# I'm going to bed now so if you find this pls sort this out
+		# also the other script is DoorValues.gd
+		
+		# VVVV SUPPLEMENTARY STUFFFFFFFFFFF VVVV
+		# btw you can probably also set a \"spawn pos\" variable in door values for custom spawn locations i forgot to add that
+		# also a cooldown so you can't reenter a door before the scene's done transitioning
+
 	player.play_backwards(\"New\")
+	print(get_tree().get_nodes_in_group(\"SceneTransitionerArea\"))
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]

@@ -10,6 +10,12 @@ var CoolDown: int = 60
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
+	if len(get_overlapping_areas()) > 0:
+		Reticle.visible = true
+	else:
+		Reticle.visible = false
+	
+	
 	if $"../Bow".rope:
 		draw_rope(Reticle.global_position, global_position)
 		rope.visible = true

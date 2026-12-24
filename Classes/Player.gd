@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 	$Label.text = STATES.find_key(Current_State)
 	
 	if not is_on_floor():
-		if Current_State != STATES.DASH and Current_State != STATES.REEL:
+		if Current_State != STATES.DASH and Current_State != STATES.REEL and Current_State != STATES.ATTACK:
 			if velocity.y < 0:
 				_enter_state(STATES.JUMP)
 				if Input.is_action_just_released("Jump"):

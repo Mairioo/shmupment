@@ -13,10 +13,11 @@ class_name Transitioner extends Area2D
 
 
 func _ready() -> void:
+	self.add_to_group("SceneTransitionArea", true)
 	set_collision_mask_value(1, false)
 	set_collision_mask_value(3, true)
 	
 
 
 func _on_body_entered(_body: Node2D) -> void:
-	TransitionAnim.Animate(Exit_Path, Color(0.18, 0.0, 0.788, 1.0))
+	TransitionAnim.Animate(Exit_Path, Color(0.18, 0.0, 0.788, 1.0), ExitID)
