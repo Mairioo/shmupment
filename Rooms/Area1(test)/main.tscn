@@ -1,13 +1,13 @@
-[gd_scene format=4 uid="uid://c7ekcsq8f2va2"]
+[gd_scene format=4 uid="uid://dov33sgxokov4"]
 
 [ext_resource type="PackedScene" uid="uid://bdlo1uxgfbfde" path="res://Classes/player.tscn" id="1_oew30"]
-[ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://SuperCam.gd" id="2_dr586"]
+[ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://Scripts/SuperCam.gd" id="2_dr586"]
 [ext_resource type="PackedScene" uid="uid://cobdijk5g506v" path="res://bullet.tscn" id="3_jtfvn"]
 [ext_resource type="Texture2D" uid="uid://bvaf62bg4lmjf" path="res://sprites/Tileset/HouseV1.png" id="4_kktqb"]
 [ext_resource type="Script" uid="uid://dj2relwhm1c5h" path="res://Classes/DoorValues.gd" id="5_g0r3n"]
-[ext_resource type="PackedScene" uid="uid://isusglmke7in" path="res://Rooms/Area1(test)/outdoors.tscn" id="6_gyyf7"]
+[ext_resource type="PackedScene" uid="uid://ghvxr1ce8vkn" path="res://Rooms/Area1(test)/outo.tscn" id="6_oew30"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2h5g0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dr586"]
 texture = ExtResource("4_kktqb")
 texture_region_size = Vector2i(32, 32)
 1:1/0 = 0
@@ -26,9 +26,9 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_w78nm"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_2h5g0")
+sources/1 = SubResource("TileSetAtlasSource_dr586")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jtfvn"]
 texture = ExtResource("4_kktqb")
 texture_region_size = Vector2i(32, 32)
 1:1/0 = 0
@@ -46,7 +46,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_1bvp3"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_1bvp3")
+sources/1 = SubResource("TileSetAtlasSource_jtfvn")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
 size = Vector2(20, 96)
@@ -88,7 +88,7 @@ tile_set = SubResource("TileSet_1bvp3")
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("5_g0r3n")
-Exit_Path = ExtResource("6_gyyf7")
+Exit_Path = ExtResource("6_oew30")
 metadata/_custom_type_script = "uid://dj2relwhm1c5h"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Transitioner" unique_id=641547315]

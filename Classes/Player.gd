@@ -12,6 +12,11 @@ class_name Player extends CharacterBody2D
 enum STATES { IDLE, RUN, JUMP, SPRINT, FALL, SKID, DASH, REEL, ATTACK}
 var Current_State = STATES.IDLE
 
+func _ready() -> void:
+	for i in get_tree().get_nodes_in_group("SceneTransitionerArea"):
+		print(i)
+		if i.ID == Global.SpawnpointID: global_position = i.ExitPos
+
 func _physics_process(delta: float) -> void:
 	$Label.text = STATES.find_key(Current_State)
 	

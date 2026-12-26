@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cobdijk5g506v"]
 
 [ext_resource type="Texture2D" uid="uid://c13046j5u0tb8" path="res://icon.svg" id="1_v7oki"]
-[ext_resource type="Script" uid="uid://bfb0ew8v6nhxb" path="res://enemy_blueprint.gd" id="1_v8qja"]
+[ext_resource type="Script" uid="uid://bfb0ew8v6nhxb" path="res://Scripts/enemy_blueprint.gd" id="1_v8qja"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8qja"]
 bg_color = Color(1, 0, 0, 1)

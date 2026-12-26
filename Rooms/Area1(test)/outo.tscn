@@ -1,14 +1,12 @@
-[gd_scene format=4 uid="uid://isusglmke7in"]
+[gd_scene format=4 uid="uid://ghvxr1ce8vkn"]
 
-[ext_resource type="PackedScene" uid="uid://bdlo1uxgfbfde" path="res://Classes/player.tscn" id="1_y1kvg"]
-[ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://SuperCam.gd" id="2_gt30e"]
-[ext_resource type="PackedScene" uid="uid://cobdijk5g506v" path="res://bullet.tscn" id="3_wfy8g"]
-[ext_resource type="Texture2D" uid="uid://bvaf62bg4lmjf" path="res://sprites/Tileset/HouseV1.png" id="4_btxwb"]
-[ext_resource type="Script" uid="uid://dj2relwhm1c5h" path="res://Classes/DoorValues.gd" id="5_2l0g1"]
-[ext_resource type="PackedScene" uid="uid://c7ekcsq8f2va2" path="res://Rooms/Area1(test)/main.tscn" id="6_gt30e"]
+[ext_resource type="PackedScene" uid="uid://bdlo1uxgfbfde" path="res://Classes/player.tscn" id="1_od1hj"]
+[ext_resource type="Script" uid="uid://bu1qhagqii6qg" path="res://Scripts/SuperCam.gd" id="2_t7lp2"]
+[ext_resource type="Texture2D" uid="uid://bvaf62bg4lmjf" path="res://sprites/Tileset/HouseV1.png" id="4_grp2u"]
+[ext_resource type="Script" uid="uid://dj2relwhm1c5h" path="res://Classes/DoorValues.gd" id="5_3wca8"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2h5g0"]
-texture = ExtResource("4_btxwb")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dr586"]
+texture = ExtResource("4_grp2u")
 texture_region_size = Vector2i(32, 32)
 1:1/0 = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -26,10 +24,10 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_w78nm"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_2h5g0")
+sources/1 = SubResource("TileSetAtlasSource_dr586")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
-texture = ExtResource("4_btxwb")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jtfvn"]
+texture = ExtResource("4_grp2u")
 texture_region_size = Vector2i(32, 32)
 1:1/0 = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -46,42 +44,24 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_1bvp3"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_1bvp3")
+sources/1 = SubResource("TileSetAtlasSource_jtfvn")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
 size = Vector2(20, 96)
 
 [node name="Node2D" type="Node2D" unique_id=952240775]
 
-[node name="WAZZAAAAAAAAAA" type="Label" parent="." unique_id=12281893]
-offset_left = 359.0
-offset_top = 242.0
-offset_right = 787.0
-offset_bottom = 265.0
-text = "WAAZZZZZZZZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-
-[node name="Player" parent="." unique_id=1319534909 node_paths=PackedStringArray("camera") instance=ExtResource("1_y1kvg")]
+[node name="Player" parent="." unique_id=1319534909 node_paths=PackedStringArray("camera") instance=ExtResource("1_od1hj")]
 position = Vector2(-69, 9)
 camera = NodePath("Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2062426022]
-script = ExtResource("2_gt30e")
-
-[node name="Bullet" parent="." unique_id=1958568291 instance=ExtResource("3_wfy8g")]
-position = Vector2(-231, 244)
-script = null
-
-[node name="Bullet2" parent="." unique_id=1497284453 instance=ExtResource("3_wfy8g")]
-position = Vector2(400, 250)
-script = null
-
-[node name="Bullet3" parent="." unique_id=2011076753 instance=ExtResource("3_wfy8g")]
-position = Vector2(178, -37)
-script = null
+limit_enabled = false
+script = ExtResource("2_t7lp2")
 
 [node name="Level" type="TileMapLayer" parent="." unique_id=1489949757]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAD7/wEAAQAAAAIAAAD8/wEAAQAAAAIAAAD9/wEAAQAAAAIAAAD+/wEAAQAAAAIAAAD//wEAAQAAAAIAAAAAAAEAAQAAAAIAAAABAAEAAQAAAAIAAAACAAEAAQAAAAIAAAADAAEAAQAAAAIAAAAEAAEAAQAAAAIAAAAFAAEAAQAAAAIAAAAGAAEAAQAAAAIAAAAHAAEAAQAAAAIAAAAIAAEAAQAAAAIAAAAJAAEAAQAAAAIAAAAKAAEAAQAAAAIAAAALAAEAAQAAAAIAAAAMAAUAAQAAAAIAAAALAAUAAQAAAAIAAAAKAAUAAQAAAAIAAAAJAAUAAQAAAAIAAAAIAAUAAQAAAAIAAAAHAAUAAQAAAAIAAAAGAAUAAQAAAAIAAAAFAAUAAQAAAAIAAAAEAAUAAQAAAAIAAAADAAUAAQAAAAIAAAACAAUAAQAAAAIAAAABAAUAAQAAAAIAAAAAAAUAAQAAAAIAAAD//wUAAQAAAAIAAAD+/wUAAQAAAAIAAAD9/wUAAQAAAAIAAAD8/wUAAQAAAAIAAAD7/wUAAQAAAAIAAAD6/wUAAQAAAAIAAAD5/wUAAQAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAD1/wEAAQAAAAIAAAD2/wEAAQAAAAIAAAD3/wEAAQAAAAIAAAD4/wEAAQAAAAIAAAD5/wEAAQAAAAIAAAD6/wEAAQAAAAIAAAD7/wEAAQAAAAIAAAD8/wEAAQAAAAIAAAD9/wEAAQAAAAIAAAD+/wEAAQAAAAIAAAD//wEAAQAAAAIAAAAAAAEAAQAAAAIAAAABAAEAAQAAAAIAAAACAAEAAQAAAAIAAAADAAEAAQAAAAIAAAAEAAEAAQAAAAIAAAAFAAEAAQAAAAIAAAAGAAEAAQAAAAIAAAAHAAEAAQAAAAIAAAAIAAEAAQAAAAIAAAAJAAEAAQAAAAIAAAAKAAEAAQAAAAIAAAALAAEAAQAAAAIAAAAMAAEAAQAAAAIAAAANAAEAAQAAAAIAAAAOAAEAAQAAAAIAAAD0/wEAAQAAAAIAAADz/wEAAQAAAAIAAADy/wEAAQAAAAIAAADx/wEAAQAAAAIAAADw/wEAAQAAAAIAAADv/wEAAQAAAAIAAADu/wEAAQAAAAIAAADt/wEAAQAAAAIAAADs/wEAAQAAAAIAAADr/wEAAQAAAAIAAADq/wEAAQAAAAIAAADp/wEAAQAAAAIAAADo/wEAAQAAAAIAAAA=")
 tile_set = SubResource("TileSet_w78nm")
 
 [node name="BG" type="TileMapLayer" parent="." unique_id=608666928]
@@ -90,10 +70,11 @@ texture_filter = 1
 tile_set = SubResource("TileSet_1bvp3")
 
 [node name="Transitioner" type="Area2D" parent="." unique_id=772584308 groups=["SceneTransitionerArea"]]
+position = Vector2(-407, -130)
 collision_layer = 0
 collision_mask = 0
-script = ExtResource("5_2l0g1")
-Exit_Path = ExtResource("6_gt30e")
+script = ExtResource("5_3wca8")
+ExitPos = Vector2(-99, 141)
 metadata/_custom_type_script = "uid://dj2relwhm1c5h"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Transitioner" unique_id=641547315]
