@@ -506,7 +506,7 @@ top_level = true
 position = Vector2(15, -1)
 rotation = -0.7853982
 points = PackedVector2Array(500, 0, 0, 0)
-width = 5.0
+width = 0.0
 default_color = Color(0.24705882, 0.24705882, 0.45490196, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=261490317]

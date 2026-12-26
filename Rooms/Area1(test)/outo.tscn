@@ -74,7 +74,7 @@ position = Vector2(-407, -130)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("5_3wca8")
-ExitPos = Vector2(-99, 141)
+ExitPos = Vector2(-508, 14)
 metadata/_custom_type_script = "uid://dj2relwhm1c5h"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Transitioner" unique_id=641547315]
